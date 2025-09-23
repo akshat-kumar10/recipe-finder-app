@@ -17,28 +17,6 @@ Search for recipes from around the world, view ingredients, instructions, and ev
 - 🎨 **Modern UI** – Clean design using Tailwind CSS and smooth animations.  
 - 📱 **Responsive Design** – Works beautifully on mobile, tablet, and desktop.  
 
----
-
-## 🖥️ Demo
-[Live Demo (optional)](https://your-demo-link.com)  
-*(replace with your deployed app link if available)*
-
----
-
-## 📸 Screenshots
-
-### Home Page
-![Home Screenshot](./screenshots/home.png)
-
-### Search Results
-![Results Screenshot](./screenshots/results.png)
-
-### Recipe Modal
-![Recipe Modal Screenshot](./screenshots/modal.png)
-
-*(You can add screenshots by creating a `screenshots/` folder in your repo.)*
-
----
 
 ## ⚙️ Installation & Setup
 
