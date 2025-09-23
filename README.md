@@ -37,12 +37,12 @@ npm run dev
 ```
 4. **Open http://localhost:5173 in your browser.**
 
-##🛠️ Technologies Used
-React – Frontend framework
+## 🛠️ Technologies Used
+**React** – Frontend framework
 
-Tailwind CSS – Styling
+**Tailwind CSS** – Styling
 
-TheMealDB API – Recipe data source
+**TheMealDB API** – Recipe data source
 
 ## 🤝 Contributing
 
