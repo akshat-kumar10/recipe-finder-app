@@ -129,7 +129,7 @@ function App() {
 
   return (
     <div className="min-h-screen w-full bg-gradient-to-br from-orange-50 to-amber-200 font-sans p-6 text-gray-800">
-      <div className="mx-auto py-8 px-4 sm:px-6 lg:px-8">
+      <div className="py-8 px-4 sm:px-6 lg:px-8">
         <header className="text-center mb-10">
           <h1 className="text-5xl md:text-6xl font-extrabold text-orange-700 mb-4 tracking-tighter">
             Recipe Finder 🍝
@@ -153,14 +153,14 @@ function App() {
         )}
 
         {!isLoading && !error && hasSearched && recipes.length === 0 && (
-          <div className="text-center text-gray-500 font-medium text-lg">
-            <p>No recipes found. Please try a different search term.</p>
+          <div className="flex justify-center items-center h-40 text-center">
+            <p className="text-2xl text-gray-500 font-medium">No recipes found. Please try a different search term.</p>
           </div>
         )}
 
         {!isLoading && !error && !hasSearched && (
-           <div className="text-center text-gray-500 font-medium text-lg">
-            <p>Start by searching for a recipe!</p>
+           <div className="flex justify-center items-center h-40 text-center">
+            <p className="text-2xl text-gray-500 font-medium">Start by searching for a recipe!</p>
           </div>
         )}
         
