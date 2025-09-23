@@ -13,7 +13,7 @@ const SearchBar = ({ onSearch }) => {
   };
 
   return (
-    <form onSubmit={handleFormSubmit} className="relative w-full max-w-lg mx-auto">
+    <form onSubmit={handleFormSubmit} className="relative w-full max-w-2xl mx-auto">
       <input
         type="text"
         value={query}
@@ -21,7 +21,7 @@ const SearchBar = ({ onSearch }) => {
         onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
         placeholder="Search for a recipe..."
-        className={`w-full p-4 pl-12 rounded-full text-gray-800 bg-white shadow-lg transition-all duration-300 ease-in-out focus:outline-none focus:ring-4 focus:ring-orange-300 focus:shadow-xl ${isFocused ? 'scale-105' : ''}`}
+        className={`w-full p-4 pl-6 rounded-full text-gray-800 bg-white shadow-lg transition-all duration-300 ease-in-out focus:outline-none focus:ring-4 focus:ring-orange-300 focus:shadow-xl ${isFocused ? 'scale-105' : ''}`}
       />
       <button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2 bg-orange-500 text-white p-2.5 rounded-full shadow-lg hover:bg-orange-600 focus:outline-none focus:ring-4 focus:ring-orange-300 transform transition-transform duration-300 ease-in-out hover:scale-110">
         <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
@@ -106,10 +106,12 @@ function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
   const [selectedRecipe, setSelectedRecipe] = useState(null);
+  const [hasSearched, setHasSearched] = useState(false);
 
   const handleSearch = async (query) => {
     setIsLoading(true);
     setError(null);
+    setHasSearched(true);
     try {
       const response = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${query}`);
       if (!response.ok) {
@@ -126,8 +128,8 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 to-amber-200 font-sans p-6 text-gray-800">
-      <div className="max-w-6xl mx-auto py-8">
+    <div className="min-h-screen w-full bg-gradient-to-br from-orange-50 to-amber-200 font-sans p-6 text-gray-800">
+      <div className="mx-auto py-8 px-4 sm:px-6 lg:px-8">
         <header className="text-center mb-10">
           <h1 className="text-5xl md:text-6xl font-extrabold text-orange-700 mb-4 tracking-tighter">
             Recipe Finder 🍝
@@ -150,8 +152,14 @@ function App() {
           </div>
         )}
 
-        {!isLoading && !error && recipes.length === 0 && (
+        {!isLoading && !error && hasSearched && recipes.length === 0 && (
           <div className="text-center text-gray-500 font-medium text-lg">
+            <p>No recipes found. Please try a different search term.</p>
+          </div>
+        )}
+
+        {!isLoading && !error && !hasSearched && (
+           <div className="text-center text-gray-500 font-medium text-lg">
             <p>Start by searching for a recipe!</p>
           </div>
         )}
