@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
 A modern and responsive recipe search application built with **React** and **Tailwind CSS**, powered by the [TheMealDB API](https://www.themealdb.com/).  
-Search for recipes from around the world, view ingredients, instructions, and even watch cooking tutorials on YouTube.
+Search for recipes from around the world, view ingredients, instructions, and also watch cooking tutorials on YouTube.
 
 ---
 
